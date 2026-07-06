@@ -4,7 +4,7 @@
 
 ---
 
-Live Link: https://ahsan-habib7.github.io/Burnt_and_Gold/index.html
+Live Link: https://ahsan-habib7.github.io/Burnt_and_Gold/
 
 ---
 
