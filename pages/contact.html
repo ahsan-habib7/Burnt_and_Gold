@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Burnt & Gold</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<div id="loader" class="spinner-overlay"><div class="spinner"></div><div class="spinner-logo">Contact</div></div>
+<div id="read-progress"></div>
+<div id="toast-container" class="toast-container"></div>
+<div class="announcement-bar">🌿 Now open for Sunday Brunch — Reserve by Thursday</div>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo"><img id="logo-img" src="../assets/images/logo-light.png" alt="Burnt & Gold"></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#menu">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="../index.html#reservations">Reserve</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-btn"><img src="../assets/icons/www.png" alt="Search"></button>
+      <button class="icon-btn" id="theme-toggle">🌙</button>
+      <a href="../index.html#reservations" class="btn btn-primary">Book a Table</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav" class="mobile-nav">
+  <button class="icon-btn mobile-close" id="mobile-close">✕</button>
+  <a href="../index.html">Home</a><a href="../index.html#menu">Menu</a>
+  <a href="about.html">About</a><a href="gallery.html">Gallery</a>
+  <a href="../index.html#reservations">Reserve</a><a href="contact.html">Contact</a>
+</div>
+<div id="search-overlay" class="search-overlay">
+  <div class="search-box"><span><img src="../assets/icons/search.png" alt="Search"></span>
+    <input id="search-input" type="text" placeholder="Search…" autocomplete="off"/>
+    <button class="icon-btn" id="search-close">✕</button>
+  </div>
+  <div id="search-results" class="search-results" style="display:none"></div>
+</div>
+
+<!-- Hero -->
+<div style="padding:140px 0 60px;background:linear-gradient(135deg,var(--charcoal) 0%,#2C1A0E 100%);text-align:center">
+  <p class="eyebrow" style="color:var(--gold)">Get in Touch</p>
+  <h1 class="display" style="color:#fff;font-size:clamp(2.2rem,5vw,4rem)">We'd Love<br/><em>to Hear From You.</em></h1>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="reveal-left">
+        <div class="contact-card">
+          <div class="res-detail-icon"><img src="../assets/icons/location.svg" alt="Address"></div>
+          <div><h4>Address</h4><p style="color:var(--text-sub);font-size:.88rem">42 Gold Lane, West Village<br/>Dhaka, Bangladesh</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="res-detail-icon"><img src="../assets/icons/phone.png" alt="Phone"></div>
+          <div><h4>Phone</h4><p style="color:var(--text-sub);font-size:.88rem">+(880) 1253 456789<br/>Available during service hours</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="res-detail-icon"><img src="../assets/icons/email.png" alt="Email"></div>
+          <div><h4>Email</h4><p style="color:var(--text-sub);font-size:.88rem">hello@BurntGold.com<br/>events@BurntGold.com</p></div>
+        </div>
+        <div class="contact-card">
+          <div class="res-detail-icon"><img src="../assets/icons/clock.png" alt="Hours"></div>
+          <div><h4>Hours</h4><p style="color:var(--text-sub);font-size:.88rem">Mon–Thu 5:30–10:30 PM<br/>Fri–Sat 5:00–11:30 PM<br/>Sun Brunch 11 AM–3 PM</p></div>
+        </div>
+        <div class="map-placeholder">
+          🗺️
+          <div style="position:absolute;bottom:.75rem;font-size:.75rem;color:var(--text-sub)">42 Gold Lane, West Village, Dhaka</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal-right">
+        <div class="res-form">
+          <p class="eyebrow" style="margin-bottom:.5rem">Send a Message</p>
+          <h2 class="display" style="margin-bottom:1.25rem">How Can We<br/>Help?</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Name *</label>
+                <input type="text" placeholder="Jane Smith" required/>
+                <p class="form-error">Required.</p>
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" placeholder="jane@example.com" required/>
+                <p class="form-error">Enter a valid email.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subject *</label>
+              <select required>
+                <option value="">Select a topic</option>
+                <option>Reservation enquiry</option>
+                <option>Private event / buyout</option>
+                <option>Press & media</option>
+                <option>Careers</option>
+                <option>General feedback</option>
+                <option>Other</option>
+              </select>
+              <p class="form-error">Please select a topic.</p>
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea style="height:140px" placeholder="Tell us how we can help…" required></textarea>
+              <p class="form-error">Please write a message.</p>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social section -->
+<section class="section-sm" style="background:var(--surface);text-align:center">
+  <div class="container">
+    <p class="eyebrow reveal">Follow Us</p>
+    <h2 class="display reveal" style="margin-bottom:1.25rem">Join the Conversation</h2>
+    <div class="footer-social reveal" style="justify-content:center;gap:1rem">
+      <span class="social-btn" style="width:52px;height:52px;font-size:1.2rem"><img src="../assets/icons/whatsapp.png" alt="WhatsApp"></span>
+      <span class="social-btn" style="width:52px;height:52px;font-size:1.2rem"><img src="../assets/icons/facebook.png" alt="Facebook"></span>
+      <span class="social-btn" style="width:52px;height:52px;font-size:1.2rem"><img src="../assets/icons/instagram.png" alt="Instagram"></span>
+      <span class="social-btn" style="width:52px;height:52px;font-size:1.2rem"><img src="../assets/icons/youtube.png" alt="YouTube"></span>
+    </div>
+    <p style="margin-top:1rem;color:var(--text-sub);font-size:.85rem" class="reveal">@BurntandGold · 42.8k followers</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)">
+      <span>© 2026 Burnt & Gold. All rights reserved.</span>
+      <a href="../index.html" style="color:var(--gold)">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+<button id="back-top" title="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

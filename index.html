@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Burnt & Gold — Modern South Asian Dining</title>
+  <meta name="description" content="Burnt & Gold offers elevated South Asian cuisine in an intimate setting. Reserve your table tonight."/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+<!-- ── Page Loader ── -->
+<div id="loader" class="spinner-overlay">
+  <div class="spinner"></div>
+  <div class="spinner-logo">Burnt & Gold</div>
+</div>
+
+<!-- ── Read Progress ── -->
+<div id="read-progress"></div>
+
+<!-- ── Toast Container ── -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ── Announcement Bar ── -->
+<div class="announcement-bar">
+  🌿 Now open for Sunday Brunch — Reserve by Thursday &nbsp;|&nbsp; ✨ New Spring Menu Available
+</div>
+
+<!-- ── Navbar ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img id="logo-img" src="assets/images/logo-dark.png" alt="Burnt & Gold"></a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/gallery.html">Gallery</a></li>
+      <li><a href="#reservations">Reserve</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-btn" title="Search (Ctrl+K)"><img src="assets/icons/www.png" alt="Search"></button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+      <a href="#reservations" class="btn btn-primary">Book a Table</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Nav ── -->
+<div id="mobile-nav" class="mobile-nav">
+  <button class="icon-btn mobile-close" id="mobile-close">✕</button>
+  <a href="#hero">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="pages/about.html">About</a>
+  <a href="pages/gallery.html">Gallery</a>
+  <a href="#reservations">Reserve</a>
+  <a href="pages/contact.html">Contact</a>
+</div>
+
+<!-- ── Search Overlay ── -->
+<div id="search-overlay" class="search-overlay">
+  <div class="search-box">
+    <span>🔍</span>
+    <input id="search-input" type="text" placeholder="Search dishes, categories…" autocomplete="off"/>
+    <button class="icon-btn" id="search-close">✕</button>
+  </div>
+  <div id="search-results" class="search-results" style="display:none"></div>
+</div>
+
+<!-- ── Booking Confirmation Modal ── -->
+<div id="modal-overlay" class="modal-overlay">
+  <div id="booking-modal" class="modal">
+    <button class="modal-close">✕</button>
+    <div class="modal-icon">🎉</div>
+    <h3 class="display">Table Reserved!</h3>
+    <p>Your booking is confirmed. We look forward to welcoming you.</p>
+    <div class="booking-ref">
+      <span id="booking-ref-num">SE-XXXXX</span>
+      <p id="booking-summary" style="color:var(--text-sub)"></p>
+      <p style="font-size:.72rem;margin-top:.5rem;color:var(--text-sub)">Save this reference for your records</p>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-sub);margin-top:.5rem">
+      A confirmation email will be sent to you. Please arrive 10 minutes early. For changes, call us at +1 (555) 234-5678.
+    </p>
+    <button class="btn btn-primary" style="width:100%;margin-top:1.25rem;justify-content:center"
+            onclick="document.getElementById('modal-overlay').classList.remove('open')">
+      Done ✓
+    </button>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-orb"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge">✦ Est. 2020 · Highly Recommended</span>
+      <!--<h1 class="display">Where<br/><em>Burnt</em><br/>Meets Fire.</h1>-->
+      <h1 class="display">The Finest<br/>Things Begin<br/><em>in Flame.</em></h1>
+      <p>Modern South Asian cuisine rooted in tradition. Every plate is a conversation between the spice routes of the ancient world and the kitchens of today.</p>
+      <div class="hero-cta">
+        <a href="#reservations" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)">Explore Menu</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num" data-counter data-target="12" data-suffix="+">0+</span>
+          <span class="hero-stat-label">Years of craft</span>
+        </div>
+        <div>
+          <span class="hero-stat-num" data-counter data-target="86" data-suffix="+">0+</span>
+          <span class="hero-stat-label">Dishes on menu</span>
+        </div>
+        <div>
+          <span class="hero-stat-num" data-counter data-target="4200" data-suffix="+">0+</span>
+          <span class="hero-stat-label">Happy guests / mo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ══ FEATURES BAR ══ -->
+<section class="section-sm" style="background:var(--surface);">
+  <div class="container">
+    <div class="features-row reveal">
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <h4>Farm-to-Table</h4>
+        <p>Locally sourced, seasonal produce delivered daily</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👨‍🍳</div>
+        <h4>Award-Winning Chefs</h4>
+        <p>Led by Chef Aryan Kapoor, 2× James Beard nominee</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🍷</div>
+        <h4>Curated Wine List</h4>
+        <p>200+ labels paired to complement every dish</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎉</div>
+        <h4>Private Events</h4>
+        <p>Intimate dining rooms for groups up to 60</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENU ══ -->
+<section id="menu" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Our Menu</p>
+      <h2 class="display">Crafted with Intention</h2>
+      <p>Every dish tells a story — of a spice, a region, a season. Filter by category or let us surprise you.</p>
+      <div class="gold-line"></div>
+    </div>
+    <!-- Filters -->
+    <div class="menu-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Dishes</button>
+      <button class="filter-btn" data-filter="starters">Starters</button>
+      <button class="filter-btn" data-filter="mains">Mains</button>
+      <button class="filter-btn" data-filter="desserts">Desserts</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+      <button class="filter-btn" data-filter="vegan">Vegan</button>
+    </div>
+    <!-- Sort -->
+    <div class="menu-sort reveal">
+      <label for="menu-sort">Sort by:</label>
+      <select id="menu-sort">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <!-- Grid -->
+    <div id="menu-grid" class="menu-grid"></div>
+    <!-- Pagination -->
+    <div id="menu-pagination" class="menu-pagination"></div>
+  </div>
+</section>
+
+<!-- ══ STORY TEASER ══ -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="grid-2">
+      <div class="story-img-wrap reveal-left">
+        <div class="story-img"><img src="assets/images/resturant.jpg" alt="Our Story"></div>
+        <div class="story-award">
+          <strong>★4.9</strong>
+          Rated<br/>Excellent
+        </div>
+      </div>
+      <div class="story-text reveal-right">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="display">Born in a Kitchen,<br/>Raised by Spice.</h2>
+        <p>Burnt & Gold began as a 12-seat underground supper club in 2020. Chef Aryan Kapoor cooked what his grandmother taught him — then pushed every boundary she set.</p>
+        <p>Today, our dining room seats 80, but the philosophy hasn't changed: every dish should feel like a first time and a memory at once.</p>
+        <a href="pages/about.html" class="btn btn-primary" style="margin-top:1rem">Our Full Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Guest Reviews</p>
+      <h2 class="display">What Our Guests Say</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonial-carousel reveal">
+      <div class="testimonial-track" id="testimonial-track">
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">👩</div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">"The Burnt Lamb Biryani is the most extraordinary thing I have eaten in this city. The depth of flavour is simply unreal — we're already planning to come back."</p>
+            <div class="testimonial-meta">
+              <h4>Priya Mehta</h4>
+              <p>Verified Diner · New York, NY</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">👨</div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">"A total dining experience. The ambience, the service, the food — everything spoke the same language of care and precision. Easily the best meal of the year."</p>
+            <div class="testimonial-meta">
+              <h4>James Thornton</h4>
+              <p>Food Critic · The Sunday Paper</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">👩‍🦰</div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">"We booked the private room for our anniversary and the team went above and beyond. The rose cardamom panna cotta had me genuinely emotional. Truly special."</p>
+            <div class="testimonial-meta">
+              <h4>Leila Okafor</h4>
+              <p>Regular Guest · Brooklyn, NY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="t-prev">←</button>
+        <div class="carousel-dots" id="testimonial-dots">
+          <span class="carousel-dot active"></span>
+          <span class="carousel-dot"></span>
+          <span class="carousel-dot"></span>
+        </div>
+        <button class="carousel-btn" id="t-next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESERVATIONS ══ -->
+<section id="reservations" class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2 class="display">Reserve Your Table</h2>
+      <p>We recommend booking 48 hours in advance, especially for weekends. Walk-ins welcome subject to availability.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="reservation-wrap">
+      <div class="res-info reveal-left">
+        <h2 class="display">Come<br/>Dine With Us</h2>
+        <p>Whether it's an intimate dinner for two or a celebratory group gathering, our team is ready to create an unforgettable evening.</p>
+        <div class="res-detail">
+          <div class="res-detail-icon"><img src="assets/icons/clock.png" alt="Clock"></div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Mon–Thu: 5:30 PM – 10:30 PM<br/>Fri–Sat: 5:00 PM – 11:30 PM<br/>Sunday Brunch: 11 AM – 3 PM</p>
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-detail-icon"><img src="assets/icons/location.svg" alt="Location"></div>
+          <div>
+            <h4>Location</h4>
+            <p>42 Gold Lane, West Village<br/>Dhaka, Bangladesh</p>
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-detail-icon"><img src="assets/icons/phone.png" alt="Phone"></div>
+          <div>
+            <h4>Phone Reservations</h4>
+            <p>+(880 1253 456789)<br/>Available during opening hours</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <form id="reservation-form" class="res-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="res-name" placeholder="Jane Smith" required/>
+              <p class="form-error">This field is required.</p>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="res-email" placeholder="jane@example.com" required/>
+              <p class="form-error">Enter a valid email.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="tel" id="res-phone" placeholder="+1 555 000 0000" required/>
+              <p class="form-error">Enter a valid phone.</p>
+            </div>
+            <div class="form-group">
+              <label>Guests *</label>
+              <select required>
+                <option value="">Select guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+                <option>5–8 Guests</option>
+                <option>9+ Guests</option>
+              </select>
+              <p class="form-error">Please select a value.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" id="res-date" required/>
+              <p class="form-error">Please select a date.</p>
+            </div>
+            <div class="form-group">
+              <label>Time *</label>
+              <select id="res-time" required>
+                <option value="">Select time</option>
+                <option>5:30 PM</option>
+                <option>6:00 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+              </select>
+              <p class="form-error">Please select a time.</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Requests (Allergies, Occasions…)</label>
+            <textarea placeholder="E.g. nut allergy, celebrating anniversary, high chair needed…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            Confirm Reservation →
+          </button>
+          <p style="text-align:center;font-size:.78rem;color:var(--text-sub);margin-top:.75rem">
+            You'll receive a confirmation by email within minutes.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="section">
+  <div class="container" style="max-width:760px">
+    <div class="section-header reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display">Common Questions</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="reveal">
+      <div class="accordion-item">
+        <div class="accordion-header">Do you accommodate dietary restrictions?<span class="accordion-icon">+</span></div>
+        <div class="accordion-body">Absolutely. We cater to a wide range of dietary needs including vegetarian, vegan, gluten-free, and nut-free. Please mention any allergies or requirements in your reservation notes and our kitchen will accommodate you.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Is there parking nearby?<span class="accordion-icon">+</span></div>
+        <div class="accordion-body">There are two public parking garages within two blocks — Gold Lane Garage and West Village Car Park. Street parking is available after 6 PM on weekdays. We also recommend Citi Bike stations on the adjacent street.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Can I host a private event?<span class="accordion-icon">+</span></div>
+        <div class="accordion-body">Yes — we have two private dining rooms seating up to 18 and 40 guests respectively. Our events team can tailor a bespoke menu, floral arrangements, and AV setup. Email events@BurntGold.com to begin planning.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">What is your cancellation policy?<span class="accordion-icon">+</span></div>
+        <div class="accordion-body">Reservations may be cancelled or modified up to 24 hours before the booking with no charge. Late cancellations or no-shows for parties of 6 or more may incur a $25 per person fee. Please call us as early as possible if plans change.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Is there a dress code?<span class="accordion-icon">+</span></div>
+        <div class="accordion-body">We ask for smart casual attire — we want you to feel comfortable and at ease. Swimwear and sportswear are not permitted. Our private dining rooms have no additional dress requirements.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <p class="eyebrow" style="color:var(--gold-light)">Gift Cards Available</p>
+      <h2 class="display">Give the Gift of a<br/>Memorable Evening.</h2>
+      <p>Perfect for birthdays, anniversaries, or simply saying thank you. Digital and physical gift cards from $50.</p>
+      <a href="#reservations" class="btn btn-primary">Get a Gift Card</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Burnt<span style="color:var(--gold)">&</span>Gold</div>
+        <p class="footer-desc">Modern South Asian cuisine rooted in tradition and driven by fire. Michelin-recommended since 2020.</p>
+        <div class="footer-social">
+          <span class="social-btn"><img src="assets/icons/whatsapp.png" alt="WhatsApp"></span>
+          <span class="social-btn"><img src="assets/icons/instagram.svg" alt="Instagram"></span>
+          <span class="social-btn"><img src="assets/icons/facebook.png" alt="Facebook"></span>
+          <span class="social-btn"><img src="assets/icons/youtube.png" alt="YouTube"></span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-heading">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/gallery.html">Gallery</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Info</p>
+        <ul class="footer-links">
+          <li><a href="#">Private Dining</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Allergy Info</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-links">
+          <li><a href="#">42 Gold Lane, West Village</a></li>
+          <li><a href="#">Dhaka, Bangladesh</a></li>
+          <li><a href="#">+(880 1253 456789)</a></li>
+          <li><a href="#">hello@BurntGold.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Burnt & Gold. All rights reserved. Developed by <a href="#">Ahsan Habib</a></span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Back to Top ── -->
+<button id="back-top" title="Back to top">↑</button>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

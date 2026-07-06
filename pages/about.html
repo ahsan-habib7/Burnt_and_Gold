@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Burnt & Gold</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+<div id="loader" class="spinner-overlay"><div class="spinner"></div><div class="spinner-logo">Burnt & Gold</div></div>
+<div id="read-progress"></div>
+<div id="toast-container" class="toast-container"></div>
+<div class="announcement-bar">🌿 Now open for Sunday Brunch — Reserve by Thursday</div>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo"><img id="logo-img" src="../assets/images/logo-light.png" alt="Burnt & Gold"></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#menu">Menu</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="../index.html#reservations">Reserve</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-btn"><img src="../assets/icons/www.png" alt="Search"></button>
+      <button class="icon-btn" id="theme-toggle">🌙</button>
+      <a href="../index.html#reservations" class="btn btn-primary">Book a Table</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav" class="mobile-nav">
+  <button class="icon-btn mobile-close" id="mobile-close">✕</button>
+  <a href="../index.html">Home</a>
+  <a href="../index.html#menu">Menu</a>
+  <a href="about.html">About</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="../index.html#reservations">Reserve</a>
+  <a href="contact.html">Contact</a>
+</div>
+<div id="search-overlay" class="search-overlay">
+  <div class="search-box">
+    <span>🔍</span>
+    <input id="search-input" type="text" placeholder="Search dishes, categories…" autocomplete="off"/>
+    <button class="icon-btn" id="search-close">✕</button>
+  </div>
+  <div id="search-results" class="search-results" style="display:none"></div>
+</div>
+
+<!-- Page Hero -->
+<div style="padding:140px 0 60px;background:linear-gradient(135deg,var(--charcoal) 0%,#2C1A0E 100%);text-align:center">
+  <p class="eyebrow" style="color:var(--gold)">Our Story</p>
+  <h1 class="display" style="color:#fff;font-size:clamp(2.2rem,5vw,4rem)">Born in a Kitchen,<br/><em>Raised by Spice.</em></h1>
+</div>
+
+<!-- Story Section -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="story-img-wrap reveal-left">
+        <div class="story-img" style="aspect-ratio:1/1"><img src="../assets/images/resturant.webp" alt="Story Image"></div>
+        <div class="story-award"><strong>★4.9</strong>Michelin<br/>Recommended</div>
+      </div>
+      <div class="story-text reveal-right">
+        <p class="eyebrow">The Beginning</p>
+        <h2 class="display">From 12 Seats<br/>to a Movement.</h2>
+        <p>In 2020, Chef Aryan Kapoor converted his Brooklyn apartment into an underground supper club. He cooked for 12 strangers every Friday, each meal a love letter to his grandmother's kitchen in Lucknow.</p>
+        <p>Within six months, the waiting list stretched to 300 people. Investors came. Critics arrived. By 2021, Burnt & Gold opened its doors at 42 Gold Lane — with the same 12-seat spirit, now scaled to 80.</p>
+        <p>Today, we're Michelin-recommended, James Beard-nominated, and still cooking from the same place: memory, love, and the relentless pursuit of the perfect spice balance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Tabs -->
+<section class="section" style="background:var(--surface);">
+  <div class="container" style="max-width:900px">
+    <div class="section-header reveal">
+      <p class="eyebrow">What We Stand For</p>
+      <h2 class="display">Our Philosophy</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="tabs reveal">
+      <div class="tab-list">
+        <button class="tab-btn active" data-tab="tab-food">Food</button>
+        <button class="tab-btn" data-tab="tab-sourcing">Sourcing</button>
+        <button class="tab-btn" data-tab="tab-team">Our Team</button>
+        <button class="tab-btn" data-tab="tab-community">Community</button>
+      </div>
+      <div id="tab-food" class="tab-panel active">
+        <h3 class="display" style="margin-bottom:1rem">Food should feel like memory.</h3>
+        <p style="color:var(--text-sub);line-height:1.8;margin-bottom:1rem">Every dish we create begins with a story — usually someone's grandmother, a road trip through a bazaar, or a spice discovered at the back of an old cupboard. We believe the most powerful cuisine is the kind that transports you without you even realising it.</p>
+        <p style="color:var(--text-sub);line-height:1.8">We push technical boundaries not for spectacle, but to unlock something true in an ingredient. Our Dahl Makhani, for instance, slow-cooks for 18 hours — not because it has to, but because it's the only way to coax that specific depth out of the lentil.</p>
+      </div>
+      <div id="tab-sourcing" class="tab-panel">
+        <h3 class="display" style="margin-bottom:1rem">Know where your food comes from.</h3>
+        <p style="color:var(--text-sub);line-height:1.8;margin-bottom:1rem">We work with 14 local farms within 150 miles of New York, and import specific spices directly from growers in Kerala, Punjab, and Rajasthan. Our Burnt comes from a single-family farm in Kashmir that we've partnered with since 2020.</p>
+        <p style="color:var(--text-sub);line-height:1.8">Every protein on our menu is ethically raised. Our seafood is sustainably sourced and certified. We print our supplier list on the back of every menu — because transparency is respect.</p>
+      </div>
+      <div id="tab-team" class="tab-panel">
+        <h3 class="display" style="margin-bottom:1rem">The people behind every plate.</h3>
+        <div class="team-list" style="margin-top:1rem">
+          <div class="team-card"><div class="team-avatar">👨‍🍳</div><h4>Chef Aryan Kapoor</h4><p>Head Chef & Founder</p></div>
+          <div class="team-card"><div class="team-avatar">👩‍🍳</div><h4>Priya Nair</h4><p>Pastry Chef</p></div>
+          <div class="team-card"><div class="team-avatar">🍷</div><h4>Marcus Webb</h4><p>Head Sommelier</p></div>
+          <div class="team-card"><div class="team-avatar">🌿</div><h4>Zara Ali</h4><p>Sous Chef</p></div>
+        </div>
+      </div>
+      <div id="tab-community" class="tab-panel">
+        <h3 class="display" style="margin-bottom:1rem">Cooking for the community.</h3>
+        <p style="color:var(--text-sub);line-height:1.8;margin-bottom:1rem">Every quarter, we partner with a local food bank to prepare 500 meals for those experiencing food insecurity. Our "Chef for a Day" programme invites young people from underprivileged backgrounds to learn from our team.</p>
+        <p style="color:var(--text-sub);line-height:1.8">We also host monthly community dinners — pay-what-you-can evenings where the menu is the same as what we serve every other night. Good food is not a luxury. It's a right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Recognition</p>
+      <h2 class="display">Milestones & Awards</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid-4 reveal">
+      <div class="feature-item" style="border:1px solid var(--border);border-radius:var(--radius-lg)">
+        <div class="feature-icon">⭐</div>
+        <h4>Michelin Recommended</h4>
+        <p>2021, 2022, 2023, 2024</p>
+      </div>
+      <div class="feature-item" style="border:1px solid var(--border);border-radius:var(--radius-lg)">
+        <div class="feature-icon"><img src="../assets/icons/award.png" alt="Award"></div>
+        <h4>James Beard Nominee</h4>
+        <p>Best New Restaurant 2022</p>
+      </div>
+      <div class="feature-item" style="border:1px solid var(--border);border-radius:var(--radius-lg)">
+        <div class="feature-icon">📰</div>
+        <h4>Dhaka Critics' Pick</h4>
+        <p>"One of the city's essential restaurants" — 2022</p>
+      </div>
+      <div class="feature-item" style="border:1px solid var(--border);border-radius:var(--radius-lg)">
+        <div class="feature-icon">🌿</div>
+        <h4>Green Dining Award</h4>
+        <p>Sustainable practices recognition 2023</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <p class="eyebrow" style="color:var(--gold-light)">Come See Us</p>
+      <h2 class="display">The Story Continues<br/>at Your Table.</h2>
+      <p>Every evening at Burnt & Gold is a new chapter. Reserve yours.</p>
+      <a href="../index.html#reservations" class="btn btn-primary">Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)">
+      <span>© 2026 Burnt & Gold. All rights reserved.</span>
+      <a href="../index.html" style="color:var(--gold)">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" title="Back to top">↑</button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

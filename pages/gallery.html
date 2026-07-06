@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — Burnt & Gold</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <style>
+    .gallery-filter-tabs {
+      display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2.5rem;
+    }
+    .g-tall  { padding: 4rem 1rem; }
+    .g-short { padding: 2rem 1rem; }
+    .lightbox-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.92);
+      z-index: 5000; display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem; padding: 1.5rem;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-inner {
+      max-width: 600px; width: 100%; background: var(--surface);
+      border-radius: var(--radius-lg); padding: 2rem; text-align: center;
+      position: relative;
+    }
+    .lightbox-emoji { font-size: 8rem; display: block; margin-bottom: .75rem; }
+    .lightbox-close {
+      position: absolute; top: .75rem; right: .75rem;
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+      background: transparent; cursor: pointer; color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+<div id="loader" class="spinner-overlay"><div class="spinner"></div><div class="spinner-logo">Gallery</div></div>
+<div id="read-progress"></div>
+<div id="toast-container" class="toast-container"></div>
+<div class="announcement-bar">🌿 Now open for Sunday Brunch — Reserve by Thursday</div>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo"><img id="logo-img" src="../assets/images/logo-light.png" alt="Burnt & Gold"></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#menu">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="../index.html#reservations">Reserve</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-btn"><img src="../assets/icons/www.png" alt="Search"></button>
+      <button class="icon-btn" id="theme-toggle">🌙</button>
+      <a href="../index.html#reservations" class="btn btn-primary">Book a Table</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav" class="mobile-nav">
+  <button class="icon-btn mobile-close" id="mobile-close">✕</button>
+  <a href="../index.html">Home</a><a href="../index.html#menu">Menu</a>
+  <a href="about.html">About</a><a href="gallery.html">Gallery</a>
+  <a href="../index.html#reservations">Reserve</a><a href="contact.html">Contact</a>
+</div>
+<div id="search-overlay" class="search-overlay">
+  <div class="search-box"><span>🔍</span>
+    <input id="search-input" type="text" placeholder="Search…" autocomplete="off"/>
+    <button class="icon-btn" id="search-close">✕</button>
+  </div>
+  <div id="search-results" class="search-results" style="display:none"></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox-overlay" class="lightbox-overlay">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <span id="lb-emoji" class="lightbox-emoji">🍛</span>
+    <h3 id="lb-title" class="display">Dish Name</h3>
+    <p id="lb-desc" style="color:var(--text-sub);margin-top:.35rem;font-size:.88rem"></p>
+  </div>
+</div>
+
+<!-- Hero -->
+<div style="padding:140px 0 60px;background:linear-gradient(135deg,var(--charcoal) 0%,#2C1A0E 100%);text-align:center">
+  <p class="eyebrow" style="color:var(--gold)">Visual Stories</p>
+  <h1 class="display" style="color:#fff;font-size:clamp(2.2rem,5vw,4rem)">The Gallery</h1>
+  <p style="color:rgba(255,255,255,.55);max-width:480px;margin:.75rem auto 0;font-size:.95rem">Every plate, every room, every moment — captured.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter tabs -->
+    <div class="gallery-filter-tabs reveal">
+      <button class="filter-btn active" data-gfilter="all">All</button>
+      <button class="filter-btn" data-gfilter="food">Food</button>
+      <button class="filter-btn" data-gfilter="ambience">Ambience</button>
+      <button class="filter-btn" data-gfilter="team">Team</button>
+      <button class="filter-btn" data-gfilter="events">Events</button>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="gallery-grid reveal" id="gallery-grid">
+      <div class="gallery-item g-tall" data-cat="food" data-title="Burnt Lamb Biryani" data-desc="Our signature dish — slow-cooked on dum for 6 hours." data-emoji="🍛"
+           onclick="openLightbox(this)">
+        <img src="../assets/images/saffron-lamb-biryani.avif" alt="Burnt Lamb Biryani">
+        <div class="gallery-overlay"><span>Burnt Lamb Biryani</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="ambience" data-title="Main Dining Room" data-desc="80 covers, warm lighting, the scent of spice in the air." data-emoji="🕯️"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🕯️</div>
+        <div class="gallery-overlay"><span>Main Dining Room</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="food" data-title="Rose Cardamom Panna Cotta" data-desc="Silky Italian cream with Kashmiri rose & green cardamom." data-emoji="🍮"
+           onclick="openLightbox(this)">
+        <img src="../assets/images/Panna-Cotta.jpg" alt="Rose Cardamom Panna Cotta">
+        <div class="gallery-overlay"><span>Panna Cotta</span></div>
+      </div>
+      <div class="gallery-item g-tall" data-cat="team" data-title="Chef Aryan at Work" data-desc="Head Chef Aryan Kapoor plating the Nihari." data-emoji="👨‍🍳"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">👨‍🍳</div>
+        <div class="gallery-overlay"><span>Chef Aryan at Work</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="events" data-title="Private Dining Room" data-desc="Our intimate 18-seat private room for special occasions." data-emoji="🥂"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🥂</div>
+        <div class="gallery-overlay"><span>Private Dining</span></div>
+      </div>
+      <div class="gallery-item g-tall" data-cat="food" data-title="Seekh Kebab Platter" data-desc="Minced lamb with green chilli, ginger & coriander." data-emoji="🍢"
+           onclick="openLightbox(this)">
+        <img src="../assets/images/spiced-seekh-kebab.webp" alt="Seekh Kebab Platter">
+        <div class="gallery-overlay"><span>Seekh Kebab Platter</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="ambience" data-title="The Bar" data-desc="Hand-crafted cocktails with South Asian botanicals." data-emoji="🍸"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🍸</div>
+        <div class="gallery-overlay"><span>The Bar</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="food" data-title="Heritage Grain Salad" data-desc="Ancient grains, pomegranate molasses & toasted seeds." data-emoji="🥗"
+           onclick="openLightbox(this)">
+        <img src="../assets/images/heritage-grain-salad.jpg" alt="Heritage Grain Salad">
+        <div class="gallery-overlay"><span>Heritage Grain Salad</span></div>
+      </div>
+      <div class="gallery-item g-tall" data-cat="events" data-title="New Year's Eve 2024" data-desc="Our annual celebration with a 9-course tasting menu." data-emoji="🎆"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🎆</div>
+        <div class="gallery-overlay"><span>New Year's Eve 2024</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="team" data-title="The Kitchen Team" data-desc="Our brigade of 18 chefs who make every night possible." data-emoji="🧑‍🍳"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🧑‍🍳</div>
+        <div class="gallery-overlay"><span>The Kitchen Team</span></div>
+      </div>
+      <div class="gallery-item g-short" data-cat="food" data-title="Kashmiri Chai" data-desc="Noon chai with almond milk & crushed pistachios." data-emoji="🫖"
+           onclick="openLightbox(this)">
+        <img src="../assets/images/kashmiri-chai.png" alt="Kashmiri Chai">
+        <div class="gallery-overlay"><span>Kashmiri Chai</span></div>
+      </div>
+      <div class="gallery-item g-tall" data-cat="ambience" data-title="Rooftop Terrace" data-desc="Open May–SeptGold. 24 additional covers under the stars." data-emoji="🌙"
+           onclick="openLightbox(this)">
+        <div class="g-emoji">🌙</div>
+        <div class="gallery-overlay"><span>Rooftop Terrace</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)">
+      <span>© 2026 Burnt & Gold. All rights reserved.</span>
+      <a href="../index.html" style="color:var(--gold)">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+<button id="back-top" title="Back to top">↑</button>
+
+<script src="../assets/js/main.js"></script>
+<script>
+// Gallery filter
+document.querySelectorAll('[data-gfilter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gfilter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.gfilter;
+    document.querySelectorAll('#gallery-grid .gallery-item').forEach(item => {
+      const show = filter === 'all' || item.dataset.cat === filter;
+      item.style.display = show ? 'block' : 'none';
+      item.style.opacity = show ? '1' : '0';
+    });
+  });
+});
+
+// Lightbox
+function openLightbox(el) {
+  document.getElementById('lb-emoji').textContent = el.dataset.emoji;
+  document.getElementById('lb-title').textContent = el.dataset.title;
+  document.getElementById('lb-desc').textContent  = el.dataset.desc;
+  document.getElementById('lightbox-overlay').classList.add('open');
+}
+document.getElementById('lightbox-close')?.addEventListener('click', () => {
+  document.getElementById('lightbox-overlay').classList.remove('open');
+});
+document.getElementById('lightbox-overlay')?.addEventListener('click', e => {
+  if (e.target.id === 'lightbox-overlay') document.getElementById('lightbox-overlay').classList.remove('open');
+});
+</script>
+</body>
+</html>
